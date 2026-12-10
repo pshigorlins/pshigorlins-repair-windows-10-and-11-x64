@@ -1,0 +1,23 @@
+name: Validar compilação Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compilar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar com C# 5 e .NET Framework
+        shell: cmd
+        run: call "Arquivos do programa\Codigo-fonte\Compilar.bat" /sem-pausa
+      - name: Conferir metadados sem executar a ferramenta
+        shell: powershell
+        run: |
+          $path = (Resolve-Path ".\Arquivos do programa\PSHIGORLINS_6.1.exe").Path
+          $assembly = [Reflection.Assembly]::ReflectionOnlyLoadFrom($path)
+          if ($assembly.GetName().Version.ToString() -ne '6.1.0.0') { throw 'Versão incorreta' }
+          $names = $assembly.GetManifestResourceNames()
+          if (@($names | Where-Object { $_ -like '*.png' }).Count -ne 41) { throw 'Quantidade de PNGs incorreta' }
+          if (@($names | Where-Object { $_ -like '*.wav' }).Count -ne 13) { throw 'Quantidade de WAVs incorreta' }
+          Get-FileHash -Algorithm SHA256 $path

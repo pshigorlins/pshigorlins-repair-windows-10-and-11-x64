@@ -1,0 +1,20 @@
+﻿PSHIGORLINS | FERRAMENTA DE REPARO GERAL DO WINDOWS 6.1
+
+COMO USAR
+1. Extraia TODO o ZIP em uma pasta nova.
+2. Abra "CLIQUE AQUI PARA INICIAR.bat" e digite S no primeiro acesso.
+3. Confirme a solicitação de administrador do Windows.
+
+O BAT gera o EXE com ícone PS HL na pasta "Arquivos do programa". Use o BAT ou esse EXE para abrir o programa. Não apague a pasta auxiliar.
+
+Na aba ATUALIZAÇÕES, o WinGet consulta e tenta atualizar os aplicativos elegíveis. Se faltar o Instalador de Aplicativo, siga o link oficial. Alguns programas não são compatíveis.
+Na aba DRIVERS E HARDWARE, identifique os modelos e abra os sites oficiais. Instale apenas os drivers corretos; não há atualização automática de BIOS.
+
+IMPORTANTE
+Criei este projeto, PSHIGORLINS, com ajuda de inteligência artificial. O código-fonte C# está disponível para consulta na pasta Arquivos do programa\Codigo-fonte.
+O programa é novo e não possui assinatura digital. Um alerta pode ser falso positivo, mas não ignore detecções nem desative o antivírus. O BAT gera e abre o EXE; não contorna alertas de segurança.
+
+Requisitos: Windows 10 ou 11 x64 e .NET Framework 4.8 ou superior. C# não precisa ser instalado separadamente. Faça backup antes de reparar. Algumas tarefas são manuais.
+
+YouTube: https://www.youtube.com/@PSHigorLins
+GitHub: https://github.com/pshigorlins/pshigorlins-repair-windows-10-and-11-x64
